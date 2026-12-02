@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["2N2JQ65JF8.com.apppibes.mobile"],
+        "components": [
+          { "/": "/", "?": { "c": "?*" }, "comment": "Invitación a un grupo" },
+          { "/": "/index.html", "?": { "c": "?*" }, "comment": "Invitación a un grupo" }
+        ]
+      }
+    ]
+  }
+}
