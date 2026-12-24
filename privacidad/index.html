@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Faltazo · Privacidad y ayuda</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: documento de una columna con índice arriba; el verde de la app como acento. */
+:root {
+  --bg: #f6f7f6; --panel: #ffffff; --fg: #14181c; --muted: #5b6672; --line: #dde3e0; --accent: #157f5b; --soft: #e3f3ec;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #0e1114; --panel: #161a1f; --fg: #eef1f3; --muted: #9aa4b1; --line: #262c34; --accent: #4fd1a0; --soft: #15302a; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #0e1114; --panel: #161a1f; --fg: #eef1f3; --muted: #9aa4b1; --line: #262c34; --accent: #4fd1a0; --soft: #15302a; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--body); font-size: 16px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 40px 72px; display: flex; flex-direction: column; gap: 40px; }
+h1, h2 { font-family: var(--display); text-transform: uppercase; line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2.4rem, 8vw, 3.4rem); }
+h2 { font-size: 1.9rem; }
+h3 { font-size: 1.05rem; margin: 0; }
+p, li { max-width: 66ch; }
+p { margin: 0; }
+a { color: var(--accent); }
+header { display: flex; flex-direction: column; gap: 12px; border-bottom: 3px solid var(--fg); padding-bottom: 20px; }
+.eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.meta { color: var(--muted); font-size: 0.9rem; }
+nav { display: flex; gap: 10px; flex-wrap: wrap; }
+nav a { text-decoration: none; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 6px 14px; font-weight: 600; font-size: 0.9rem; }
+nav a:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+section { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 16px); }
+.bloque { display: flex; flex-direction: column; gap: 8px; }
+ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 6px; }
+table { border-collapse: collapse; width: 100%; font-size: 0.93rem; }
+.tabla { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:last-child td { border-bottom: 0; }
+th { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.nota { background: var(--soft); border-radius: 10px; padding: 14px 16px; }
+.contacto { font-weight: 700; user-select: all; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Faltazo</span>
+    <h1>Privacidad y ayuda</h1>
+    <p class="meta">Vigente desde el 22 de diciembre de 2026.</p>
+    <nav aria-label="Secciones">
+      <a href="#privacidad">Privacidad</a>
+      <a href="#normas">Normas de uso</a>
+      <a href="#ayuda">Ayuda</a>
+    </nav>
+  </header>
+
+  <section id="privacidad">
+    <h2>Política de privacidad</h2>
+    <p>Faltazo es una app para grupos de amigos: registra quién va a cada juntada, quién llega tarde y quién falta, y con eso arma una tabla de posiciones. Esta política explica qué datos guarda, para qué y quién los ve.</p>
+    <p class="nota">Lo corto: guardamos lo mínimo para que la app funcione, sólo lo ve tu grupo, no hay publicidad, no rastreamos lo que hacés fuera de la app y no vendemos ni compartimos tus datos con nadie para otros fines.</p>
+
+    <div class="bloque">
+      <h3>Qué datos guarda</h3>
+      <div class="tabla"><table>
+        <thead><tr><th>Dato</th><th>Para qué</th><th>Quién lo ve</th></tr></thead>
+        <tbody>
+          <tr><td>Mail y contraseña (la contraseña se guarda cifrada)</td><td>Entrar a tu cuenta y recuperarla</td><td>Nadie del grupo</td></tr>
+          <tr><td>Nombre, apodo y fecha de nacimiento</td><td>Mostrarte en la tabla y avisar los cumpleaños</td><td>Tu grupo</td></tr>
+          <tr><td>Foto de perfil (si ponés una)</td><td>Mostrarla al lado de tu nombre</td><td>Tu grupo, y cualquiera que tenga el enlace exacto de la imagen</td></tr>
+          <tr><td>Respuestas a los planes, horas de llegada (y si otro la confirmó o no), tareas, faltas, justificaciones (con su comentario y el link de prueba que agregues), disputas y votos</td><td>Calcular los puntos y la tabla</td><td>Tu grupo</td></tr>
+          <tr><td>Fotos que subís al álbum de un plan</td><td>Armar el álbum de la juntada</td><td>Tu grupo</td></tr>
+          <tr><td>Foto del momento: la que sacás con la cámara de atrás y la selfie, en los 5 minutos que la app te avisa durante un plan</td><td>Mostrar qué estaba pasando en la juntada</td><td>Tu grupo</td></tr>
+          <tr><td>Nombre del grupo, cuántos son y el nombre, apodo y foto de los primeros 8 miembros</td><td>Mostrar a quién te invitan cuando abrís un link o código de invitación</td><td>Tu grupo, y cualquiera que tenga el código o el link de invitación</td></tr>
+          <tr><td>Ausencias programadas (fechas y motivo)</td><td>Que esos días no te cuenten</td><td>Tu grupo</td></tr>
+          <tr><td>Identificador de notificaciones de tu teléfono</td><td>Mandarte los avisos</td><td>Nadie del grupo</td></tr>
+          <tr><td>Identificador de la actividad en vivo de tu teléfono</td><td>Mostrarte en la pantalla bloqueada cuánto falta para el plan y si vas tarde</td><td>Nadie del grupo</td></tr>
+          <tr><td>Personas que bloqueaste</td><td>Esconderte sus fotos y comentarios</td><td>Sólo vos (la persona bloqueada no se entera)</td></tr>
+          <tr><td>Reportes que hacés (qué reportaste y por qué)</td><td>Moderar el contenido</td><td>Los admins del grupo ven qué se reportó, no quién lo reportó</td></tr>
+          <tr><td>Reportes de cuelgues: qué falló, el modelo del teléfono y las versiones de iOS y de la app (sin tu nombre, mail ni ubicación)</td><td>Arreglar la app cuando se cierra sola</td><td>Nadie del grupo</td></tr>
+          <tr><td>Avisos que te mandó la app</td><td>Mostrarlos en tu bandeja</td><td>Sólo vos</td></tr>
+        </tbody>
+      </table></div>
+      <p>La app no usa tu ubicación, tus contactos, el micrófono ni nada de tu teléfono fuera de lo que está en esta lista. La cámara y la galería se usan sólo cuando vos elegís sacar o subir una foto. No usamos herramientas de publicidad ni de seguimiento.</p>
+    </div>
+
+    <div class="bloque">
+      <h3>Dónde se guardan y quién nos ayuda</h3>
+      <ul>
+        <li><b>Supabase</b> guarda la base de datos y las fotos, en servidores de Amazon Web Services en Estados Unidos (Ohio).</li>
+        <li><b>Google</b> (Gmail) manda los mails de confirmación de cuenta y de recuperación de contraseña, desde la cuenta de contacto de abajo. Sólo recibe tu mail y el texto del mensaje.</li>
+        <li><b>Sentry</b> recibe los reportes de cuelgues de la app, sin datos que digan quién sos.</li>
+        <li><b>Expo</b> y <b>Apple</b> (o Google, en Android) entregan las notificaciones y la actividad en vivo a tu teléfono. Reciben el texto del aviso, la hora del plan y el identificador de tu teléfono, nada más.</li>
+      </ul>
+      <p>Estos servicios sólo procesan los datos para que la app funcione y no pueden usarlos para otra cosa.</p>
+    </div>
+
+    <div class="bloque">
+      <h3>Cuánto tiempo se guardan</h3>
+      <p>Mientras tengas la cuenta. Si la borrás (Perfil, "Borrar mi cuenta"), se eliminan en el momento tu nombre, apodo, fecha de nacimiento, foto de perfil, mail, contraseña, avisos, identificadores de notificaciones y de actividad en vivo, bloqueos y regalos asignados, y salís de tu grupo.</p>
+      <p>Lo que hiciste en el grupo (asistencias, faltas, justificaciones, votos) queda en el historial para que la tabla de los demás no cambie, pero sin tu nombre: aparecés como "Ex miembro". Las fotos que subiste a los álbumes de los planes (también las fotos del momento) quedan en el álbum del grupo; podés borrarlas vos antes de borrar la cuenta.</p>
+    </div>
+
+    <div class="bloque">
+      <h3>Tus derechos</h3>
+      <p>Podés ver y corregir tus datos desde la app en cualquier momento (Perfil, "Editar perfil") y borrar tu cuenta cuando quieras. Si querés una copia de tus datos, o pedir que se corrija o se borre algo que no podés hacer desde la app, escribinos al mail de contacto de abajo y te respondemos dentro de los 10 días hábiles.</p>
+      <p>Estos derechos están protegidos por la Ley 25.326 de Protección de Datos Personales de Argentina. Si creés que no los respetamos, podés presentar un reclamo ante la Agencia de Acceso a la Información Pública.</p>
+    </div>
+
+    <div class="bloque">
+      <h3>Menores</h3>
+      <p>La app no está pensada para menores de 13 años y no les pedimos datos a sabiendas.</p>
+    </div>
+
+    <div class="bloque">
+      <h3>Cambios</h3>
+      <p>Si cambiamos esta política, actualizamos la fecha de arriba y avisamos en la app antes de que el cambio rija.</p>
+    </div>
+  </section>
+
+  <section id="normas">
+    <h2>Normas de uso</h2>
+    <p>Faltazo se usa en grupos cerrados: sólo entra quien tiene el código del grupo. Aun así, al usarla aceptás estas normas:</p>
+    <ul>
+      <li>No subas fotos ni escribas comentarios ofensivos, discriminatorios, sexuales, violentos o que expongan a alguien sin su permiso.</li>
+      <li>No subas contenido que no sea tuyo o que no tengas derecho a compartir.</li>
+      <li>No uses la app para acosar, amenazar o engañar a otros miembros.</li>
+    </ul>
+    <p>No hay tolerancia con el contenido que rompa estas normas.</p>
+    <ul>
+      <li><b>Reportar:</b> tocá "Reportar" en una foto, "Reportar comentario" debajo de una excusa, o "Reportar a…" en la ficha de una persona. Les avisamos a los admins del grupo y a nosotros, sin decir quién reportó. La foto que reportaste deja de verse para vos en el momento.</li>
+      <li><b>Bloquear:</b> en la ficha de una persona, tocá "Bloquear a…". Dejás de ver sus fotos y sus comentarios en el momento, y nos llega un aviso para revisar su contenido. No se entera, y la podés desbloquear desde el mismo lugar.</li>
+      <li><b>Moderar:</b> los admins del grupo pueden borrar cualquier foto y sacar a alguien del grupo; quien sale así no puede volver a entrar con el código.</li>
+      <li>También podés escribirnos al mail de contacto. Revisamos cada reporte y, si corresponde, borramos el contenido y sacamos a quien lo subió dentro de las 24 horas.</li>
+    </ul>
+  </section>
+
+  <section id="ayuda">
+    <h2>Ayuda</h2>
+    <div class="bloque">
+      <h3>No puedo entrar</h3>
+      <p>Tocá "¿Olvidaste la contraseña?" en la pantalla de entrada. Te llega un mail con un link para elegir una nueva; si no lo ves, revisá spam.</p>
+    </div>
+    <div class="bloque">
+      <h3>No me llegan las notificaciones</h3>
+      <p>En los Ajustes del teléfono, buscá Faltazo y activá las notificaciones. En la app, Perfil te dice si están activas en ese teléfono.</p>
+    </div>
+    <div class="bloque">
+      <h3>No veo la cuenta regresiva en la pantalla bloqueada</h3>
+      <p>En los Ajustes del teléfono, buscá Faltazo y activá "Actividades en vivo". Aparece 15 minutos antes de los planes a los que respondiste Sumo o Capaz y se va sola cuando fichás.</p>
+    </div>
+    <div class="bloque">
+      <h3>Me tocaron puntos que no corresponden</h3>
+      <p>Si faltaste por un motivo válido, justificá la falta desde la ficha del plan durante las 48 horas siguientes al cierre. Si creés que el fichaje o la excusa de otro no es real, tocá "Disputar": decide el grupo con una votación.</p>
+    </div>
+    <div class="bloque">
+      <h3>Quiero borrar mi cuenta</h3>
+      <p>Perfil, abajo de todo, "Borrar mi cuenta". Te explica qué pasa antes de confirmar.</p>
+    </div>
+    <div class="bloque">
+      <h3>Contacto</h3>
+      <p>Para cualquier consulta, reporte o pedido sobre tus datos:</p>
+      <p class="contacto"><a href="mailto:octaviozacagnino@gmail.com">octaviozacagnino@gmail.com</a></p>
+    </div>
+  </section>
+</div>
+</body>
+</html>
