@@ -29,6 +29,7 @@
     .boton { display: flex; align-items: center; justify-content: center; height: 58px; border-radius: 14px; background: var(--lima); color: var(--tinta); font-family: 'Bebas Neue', Impact, sans-serif; font-size: 26px; letter-spacing: 1px; text-decoration: none; border: 0; cursor: pointer; }
     .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; padding: 16px; font-size: 15px; line-height: 1.45; color: var(--gris); }
     .tarjeta b { color: var(--texto); }
+    .tarjeta a { color: var(--texto); font-weight: 700; text-decoration: underline; }
     .codigo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--borde); }
     .codigo span { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 30px; letter-spacing: 3px; color: var(--texto); }
     .copiar { background: none; border: 0; color: var(--texto); font: 700 15px 'Barlow', sans-serif; text-decoration: underline; cursor: pointer; padding: 6px; }
@@ -52,7 +53,7 @@
     <section class="abajo" id="conCodigo">
       <a class="boton" id="abrir" href="apppibes://">Abrir Faltazo</a>
       <div class="tarjeta">
-        <b>¿Todavía no tenés la app?</b> Por ahora Faltazo está en prueba: pedile a quien te invitó que te sume.
+        <b>¿Todavía no tenés la app?</b> <a href="https://apps.apple.com/ar/app/faltazo/id6841754044">Bajala gratis en la App Store</a>.
         Cuando la tengas, volvé a tocar este link, o entrá con el código:
         <div class="codigo"><span id="codigo"></span><button class="copiar" id="copiar" type="button">Copiar</button></div>
       </div>
