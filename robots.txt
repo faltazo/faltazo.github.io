@@ -1,0 +1,6 @@
+# Buscadores y asistentes de IA pueden leer todo el sitio. Las invitaciones
+# (/?c=...) llevan noindex desde la propia página.
+User-agent: *
+Allow: /
+
+Sitemap: https://faltazo.github.io/sitemap.xml

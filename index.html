@@ -1,43 +1,178 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-AR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#0F1114">
-  <title>Te invitaron a Faltazo</title>
+  <script>
+    // Con ?c=CODIGO esta página es la invitación a un grupo: se muestra solo eso y no va a los buscadores,
+    // porque nombra al grupo y a sus miembros. Sin código es la portada, que sí tiene que aparecer.
+    if (new URLSearchParams(location.search).has('c')) {
+      document.documentElement.className = 'con-invitacion';
+      var r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex'; document.head.appendChild(r);
+      document.title = 'Te invitaron a Faltazo';
+    }
+  </script>
+  <meta name="theme-color" content="#0B0D09" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ECEEE2" media="(prefers-color-scheme: light)">
+  <title>Faltazo: la app que lleva la asistencia de tus amigos</title>
+  <meta name="description" content="App gratis para iPhone que registra quién va a cada juntada, quién llega tarde y quién falta, y arma la tabla del grupo, con campeón y descensos.">
+  <link rel="canonical" href="https://faltazo.github.io/">
+  <meta name="apple-itunes-app" content="app-id=6841754044">
+  <meta property="og:site_name" content="Faltazo">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <!-- El título para compartir es el de la invitación a propósito: es el link que la gente se manda. -->
   <meta property="og:title" content="Te invitaron a Faltazo">
   <meta property="og:description" content="La liga de las juntadas. Tocá para sumarte al grupo.">
+  <meta property="og:image" content="https://faltazo.github.io/assets/compartir.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' rx='45' fill='%23C6F432'/%3E%3Cpath d='M58 150V92a42 42 0 0 1 84 0v58l-14-12-14 12-14-12-14 12-14-12z' fill='%2314171A'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
-  <style>
-    :root { --fondo: #0F1114; --tarjeta: #171A1E; --borde: #262A30; --texto: #EEF0EA; --gris: #9AA0A6; --lima: #C6F432; --tinta: #14171A; --mal: #FF5A3C; }
-    @media (prefers-color-scheme: light) {
-      :root { --fondo: #EEF0EA; --tarjeta: #FFFFFF; --borde: #D9DCD4; --texto: #14171A; --gris: #5F6560; --mal: #C93A1E; }
+  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@800;900&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/sitio.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://faltazo.github.io/#sitio",
+      "name": "Faltazo",
+      "url": "https://faltazo.github.io/",
+      "inLanguage": "es-AR"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://faltazo.github.io/#app",
+      "name": "Faltazo",
+      "description": "App gratuita para grupos de amigos: registra quién va a cada juntada, quién llega tarde y quién falta, y arma una tabla de posiciones con campeón y descensos a fin de año.",
+      "url": "https://faltazo.github.io/",
+      "installUrl": "https://apps.apple.com/ar/app/faltazo/id6841754044",
+      "sameAs": [
+        "https://apps.apple.com/ar/app/faltazo/id6841754044"
+      ],
+      "operatingSystem": "iOS 16.4 o posterior",
+      "applicationCategory": "LifestyleApplication",
+      "inLanguage": "es-AR",
+      "image": "https://faltazo.github.io/assets/icono-512.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "ARS"
+      }
     }
-    * { box-sizing: border-box; }
-    html, body { margin: 0; background: var(--fondo); color: var(--texto); font-family: 'Barlow', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-    main { min-height: 100svh; max-width: 440px; margin: 0 auto; padding: max(40px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
-    .arriba { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
-    .logo { width: 76px; height: 76px; }
-    .etiqueta { margin-top: 14px; font-size: 12px; font-weight: 700; letter-spacing: 2.5px; color: var(--gris); text-transform: uppercase; }
-    h1 { margin: 0; font-family: 'Bebas Neue', Impact, sans-serif; font-weight: 400; font-size: 64px; line-height: 1.05; letter-spacing: .5px; text-transform: uppercase; overflow-wrap: anywhere; }
-    .quienes { color: var(--gris); font-size: 17px; line-height: 1.4; margin: 4px 0 0; }
-    .abajo { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
-    .boton { display: flex; align-items: center; justify-content: center; height: 58px; border-radius: 14px; background: var(--lima); color: var(--tinta); font-family: 'Bebas Neue', Impact, sans-serif; font-size: 26px; letter-spacing: 1px; text-decoration: none; border: 0; cursor: pointer; }
-    .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; padding: 16px; font-size: 15px; line-height: 1.45; color: var(--gris); }
-    .tarjeta b { color: var(--texto); }
-    .tarjeta a { color: var(--texto); font-weight: 700; text-decoration: underline; }
-    .codigo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--borde); }
-    .codigo span { font-family: 'Bebas Neue', Impact, sans-serif; font-size: 30px; letter-spacing: 3px; color: var(--texto); }
-    .copiar { background: none; border: 0; color: var(--texto); font: 700 15px 'Barlow', sans-serif; text-decoration: underline; cursor: pointer; padding: 6px; }
-    .oculto { display: none; }
-  </style>
+  ]
+}
+  </script>
 </head>
 <body>
-  <main>
+  <div class="sitio">
+    <header class="barra">
+      <a class="marca" href="/"><svg viewBox="0 0 200 200" aria-hidden="true"><rect width="200" height="200" rx="45" fill="#C6F432"/><path d="M58 150V92a42 42 0 0 1 84 0v58l-14-12-14 12-14-12-14 12-14-12z" fill="#14171A"/><ellipse cx="86" cy="96" rx="7" ry="10" fill="#C6F432"/><ellipse cx="114" cy="96" rx="7" ry="10" fill="#C6F432"/></svg>Faltazo</a>
+    </header>
+    <main>
+      <section class="portada">
+        <div>
+          <h1>Faltar sale caro</h1>
+          <p class="bajada">Faltazo es una app gratis que lleva la asistencia de tu grupo de amigos y la convierte en un campeonato. Ir a la juntada suma, faltar resta, y a fin de año alguien levanta la copa y otros se van a la B.</p>
+          <a class="boton" href="https://apps.apple.com/ar/app/faltazo/id6841754044">Bajar en el App Store</a>
+          <p class="nota">Para iPhone. La de Android está en camino.</p>
+        </div>
+        <figure class="tabla-ejemplo">
+          <ol>
+            <li class="puntero"><span class="n">1</span><svg viewBox="0 0 38 44" aria-hidden="true"><path d="M4 42V20a15 15 0 0 1 30 0v22l-5-5-5 5-5-5-5 5-5-5z" fill="#14171A"/></svg><span>Quien nunca falta<small>campeón</small></span><b>41</b></li>
+            <li><span class="n">2</span><svg viewBox="0 0 38 44" aria-hidden="true"><path d="M4 42V20a15 15 0 0 1 30 0v22l-5-5-5 5-5-5-5 5-5-5z" fill="#6C93FF"/></svg><span>Quien llega tarde<small>va siempre, 40 minutos después</small></span><b>33</b></li>
+            <li><span class="n">3</span><svg viewBox="0 0 38 44" aria-hidden="true"><path d="M4 42V20a15 15 0 0 1 30 0v22l-5-5-5 5-5-5-5 5-5-5z" fill="#F2A33A"/></svg><span>Quien vive de excusas<small>el perro, el auto, la tía</small></span><b>12</b></li>
+            <li class="baja"><span class="n">4</span><svg viewBox="0 0 38 44" aria-hidden="true"><path d="M4 42V20a15 15 0 0 1 30 0v22l-5-5-5 5-5-5-5 5-5-5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="3 3"/><rect x="12" y="19" width="5" height="5" rx="1.5" fill="currentColor"/><rect x="21" y="19" width="5" height="5" rx="1.5" fill="currentColor"/></svg><span>El fantasma<small>se va a la B</small></span><b>−6</b></li>
+          </ol>
+          <figcaption>Una tabla de ejemplo. La tuya la arma tu grupo.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2>Cómo se juega</h2>
+        <ol class="pasos">
+          <li><div><h3>Alguien arma el plan</h3><p>Un asado, una cena, un partido. A todo el grupo le llega el aviso, con hora, lugar y quién lleva qué.</p></div></li>
+          <li><div><h3>Cada uno responde</h3><p>Sumo, Capaz o No sumo. Avisar que no podés está perfecto. Lo que sale caro es no contestar.</p></div></li>
+          <li><div><h3>Llegás y fichás</h3><p>Alguien que ya está en el lugar confirma tu llegada, así nadie ficha desde el sillón.</p></div></li>
+          <li><div><h3>La tabla se mueve sola</h3><p>Hay Apertura, Clausura y tabla anual, como en el fútbol. Se gana por puntos y se desciende por promedio.</p></div></li>
+        </ol>
+      </section>
+
+      <section class="dos">
+        <div>
+          <h2>Lo que está en juego</h2>
+          <p>Son los puntos con los que arranca cada grupo. Después los puede cambiar.</p>
+        </div>
+        <ul class="puntos">
+          <li><b>+3</b><span>Fuiste y llegaste a tiempo</span></li>
+          <li><b>+2</b><span>Fuiste, pero tarde</span></li>
+          <li><b>+2</b><span>Pusiste la casa, además</span></li>
+          <li class="cero"><b>0</b><span>Faltaste por enfermedad, familia, viaje o trabajo</span></li>
+          <li class="resta"><b>−2</b><span>Faltaste sin motivo</span></li>
+          <li class="resta"><b>−3</b><span>No contestaste y no fuiste: sos fantasma</span></li>
+          <li class="resta"><b>−4</b><span>Dijiste que ibas y no apareciste</span></li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Además</h2>
+        <ul class="lista">
+          <li><b>Las excusas dudosas se votan.</b> Votan los que fueron, y gana la mayoría.</li>
+          <li><b>Cuenta regresiva en la pantalla bloqueada.</b> Un rato antes te muestra cuánto falta y, si te pasás, cuánto vas tarde.</li>
+          <li><b>El momento de la foto.</b> Durante el plan te llega un aviso y tenés 5 minutos para sacar una, como salga.</li>
+          <li><b>Informe del mes, cumpleaños y premios.</b> Entre ellos, el de la mejor excusa del año.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Preguntas</h2>
+        <div class="preguntas">
+        <div>
+          <h3>¿Qué es Faltazo?</h3>
+          <p>Es una app argentina para grupos de amigos. Registra quién va a cada juntada, quién llega tarde y quién falta, y con eso arma una tabla de posiciones.</p>
+        </div>
+        <div>
+          <h3>¿Por qué se llama así?</h3>
+          <p>Pegar el faltazo es no aparecer donde te estaban esperando. De eso se trata la tabla.</p>
+        </div>
+        <div>
+          <h3>¿Cuánto cuesta?</h3>
+          <p>Es gratis y no tiene publicidad.</p>
+        </div>
+        <div>
+          <h3>¿Está para Android?</h3>
+          <p>Todavía no. Por ahora es para iPhone.</p>
+        </div>
+        <div>
+          <h3>¿Quién ve lo que pasa en mi grupo?</h3>
+          <p>Solo tu grupo. Los grupos son cerrados y se entra con un código o un link de invitación.</p>
+        </div>
+        <div>
+          <h3>¿Sirve para un equipo de fútbol o un club de lectura?</h3>
+          <p>Sirve para cualquier grupo que se junte seguido. También se pueden cargar juntadas fijas, que se arman solas.</p>
+        </div>
+      </div>
+        <p class="nota">Si recién están viendo cómo organizarse, escribimos una guía para <a href="/organizar-juntadas/">organizar juntadas con amigos</a>, con otras apps además de Faltazo.</p>
+      </section>
+
+      <section class="cierre">
+        <h2>¿Quién se va a la B?</h2>
+        <p>Bajala, armá el grupo y pasá el link. La primera juntada ya cuenta.</p>
+        <a class="boton" href="https://apps.apple.com/ar/app/faltazo/id6841754044">Bajar en el App Store</a>
+      </section>
+    </main>
+    <footer class="pie">
+      <a href="/organizar-juntadas/">Cómo organizar juntadas</a>
+      <a href="/privacidad/">Privacidad y ayuda</a>
+      <span>© 2026 Faltazo</span>
+    </footer>
+  </div>
+
+  <main class="invitacion">
     <section class="arriba">
       <svg class="logo" viewBox="0 0 200 200" aria-label="Faltazo" role="img">
         <rect width="200" height="200" rx="45" fill="#C6F432"/>
@@ -46,14 +181,14 @@
         <ellipse cx="114" cy="96" rx="7" ry="10" fill="#C6F432"/>
       </svg>
       <div class="etiqueta" id="etiqueta">Te invitaron a</div>
-      <h1 id="grupo">Faltazo</h1>
+      <h1 class="grupo" id="grupo">Faltazo</h1>
       <p class="quienes" id="quienes">La liga de las juntadas.</p>
     </section>
 
     <section class="abajo" id="conCodigo">
       <a class="boton" id="abrir" href="apppibes://">Abrir Faltazo</a>
       <div class="tarjeta">
-        <b>¿Todavía no tenés la app?</b> <a href="https://apps.apple.com/ar/app/faltazo/id6841754044">Bajala gratis en la App Store</a>.
+        <b>¿Todavía no tenés la app?</b> <span id="bajar"><a href="https://apps.apple.com/ar/app/faltazo/id6841754044">Bajala gratis en la App Store</a>.</span>
         Cuando la tengas, volvé a tocar este link, o entrá con el código:
         <div class="codigo"><span id="codigo"></span><button class="copiar" id="copiar" type="button">Copiar</button></div>
       </div>
@@ -66,6 +201,7 @@
 
   <script>
     (function () {
+      if (!document.documentElement.classList.contains('con-invitacion')) return;
       var SUPABASE = 'https://julvmlpdvfexthukmtti.supabase.co';
       var CLAVE_PUBLICA = 'sb_publishable_pI_t15zham8IcHZKU0VQcw_arO6Kvzy';
       var crudo = new URLSearchParams(location.search).get('c') || '';
@@ -77,6 +213,19 @@
         return;
       }
       document.getElementById('codigo').textContent = codigo;
+      // En Android el App Store no sirve. Cuando Faltazo salga en Google Play, poner acá su dirección:
+      // https://play.google.com/store/apps/details?id=com.apppibes.mobile
+      var GOOGLE_PLAY = '';
+      if (/Android/i.test(navigator.userAgent)) {
+        var bajar = document.getElementById('bajar');
+        if (GOOGLE_PLAY) {
+          var tienda = bajar.querySelector('a');
+          tienda.href = GOOGLE_PLAY;
+          tienda.textContent = 'Bajala gratis en Google Play';
+        } else {
+          bajar.textContent = 'Por ahora está en iPhone. La de Android está en camino.';
+        }
+      }
       document.getElementById('abrir').href = 'apppibes://invitacion/' + encodeURIComponent(codigo);
       document.getElementById('copiar').addEventListener('click', function () {
         var boton = this;

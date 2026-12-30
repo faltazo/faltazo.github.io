@@ -1,0 +1,81 @@
+/* Estilo de faltazo.github.io: portada, guía e invitación. Colores y letras del rediseño (mobile/src/ui/theme.ts). */
+:root { --fondo: #0B0D09; --tarjeta: #14170F; --sup: #1E2217; --borde: #2C3124; --texto: #F0F3E6; --gris: #A3A994; --lima: #C6F432; --lima-texto: #C6F432; --tinta: #14171A; --mal: #FF5A3C;
+  --titulo: 'Big Shoulders Display', Impact, sans-serif; --letra: 'Instrument Sans', system-ui, sans-serif; --acta: 'DM Mono', ui-monospace, monospace; color-scheme: dark; }
+@media (prefers-color-scheme: light) {
+  :root { --fondo: #ECEEE2; --tarjeta: #F9FAF3; --sup: #E0E3D3; --borde: #C9CDBA; --texto: #14171A; --gris: #565C4D; --lima-texto: #3A5F00; --mal: #C4361A; color-scheme: light; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--fondo); color: var(--texto); font-family: var(--letra); -webkit-font-smoothing: antialiased; }
+.boton { display: flex; align-items: center; justify-content: center; min-height: 58px; border-radius: 29px; background: var(--lima); color: var(--tinta); font-family: var(--titulo); font-weight: 800; font-size: 24px; letter-spacing: .4px; text-decoration: none; border: 0; cursor: pointer; }
+a:focus-visible, .boton:focus-visible, button:focus-visible { outline: 3px solid var(--lima-texto); outline-offset: 3px; }
+
+/* Portada y guía */
+.sitio { max-width: 1040px; margin: 0 auto; padding: max(20px, env(safe-area-inset-top)) 20px 40px; font-size: 17px; line-height: 27px; }
+.sitio .barra { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.sitio .marca { display: inline-flex; align-items: center; gap: 10px; color: var(--texto); text-decoration: none; font: 900 30px/1 var(--titulo); text-transform: uppercase; }
+.sitio .marca svg { width: 40px; height: 40px; }
+.sitio h1, .sitio h2 { font-family: var(--titulo); font-weight: 900; text-transform: uppercase; margin: 0; text-wrap: balance; }
+.sitio h1 { font-size: clamp(50px, 11vw, 92px); line-height: .95; }
+.sitio h2 { font-size: clamp(34px, 6.4vw, 50px); line-height: 1; margin-bottom: 18px; }
+.sitio h3 { font: 600 18px/25px var(--letra); margin: 0 0 4px; }
+.sitio p { margin: 0; max-width: 62ch; }
+.sitio .bajada { font-size: 19px; line-height: 29px; margin: 20px 0 26px; }
+.sitio .nota { font-size: 14px; line-height: 21px; color: var(--gris); margin-top: 12px; }
+.sitio section { margin-top: 72px; }
+.sitio .boton { display: inline-flex; padding: 0 28px; }
+.sitio a:not(.boton):not(.marca) { color: inherit; text-underline-offset: 3px; }
+.portada { display: grid; gap: 44px; margin-top: 44px !important; }
+@media (min-width: 860px) { .portada { grid-template-columns: 1fr 380px; gap: 64px; align-items: center; } .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; } }
+
+.tabla-ejemplo { margin: 0; }
+.tabla-ejemplo figcaption { font: 13px/20px var(--acta); color: var(--gris); margin-top: 14px; }
+.tabla-ejemplo ol { list-style: none; margin: 0; padding: 0; }
+.tabla-ejemplo li { display: grid; grid-template-columns: 22px 38px 1fr auto; gap: 12px; align-items: center; padding: 12px 4px; border-bottom: 1px solid var(--borde); }
+.tabla-ejemplo li > b { font: 900 34px/1 var(--titulo); font-variant-numeric: tabular-nums; }
+.tabla-ejemplo .n { font: 800 24px/1 var(--titulo); color: var(--gris); }
+.tabla-ejemplo svg { width: 38px; height: 44px; display: block; }
+.tabla-ejemplo small { display: block; font: 13px/18px var(--acta); color: var(--gris); }
+.tabla-ejemplo .puntero { background: var(--lima); color: var(--tinta); border: 0; border-radius: 26px 26px 0 0; padding: 22px 18px 34px; margin-bottom: 8px;
+  -webkit-mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%; mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / 22px 100%; }
+.tabla-ejemplo .puntero .n, .tabla-ejemplo .puntero small { color: var(--tinta); }
+.tabla-ejemplo .puntero > b { font-size: 60px; }
+.tabla-ejemplo .baja > b { color: var(--mal); }
+
+.puntos { margin: 0; padding: 0; list-style: none; }
+.puntos li { display: grid; grid-template-columns: 58px 1fr; gap: 14px; align-items: baseline; padding: 11px 0; border-bottom: 1px solid var(--borde); }
+.puntos b { font: 900 32px/1 var(--titulo); color: var(--lima-texto); }
+.puntos .cero b { color: var(--gris); } .puntos .resta b { color: var(--mal); }
+.pasos { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; counter-reset: p; }
+.pasos li { counter-increment: p; display: grid; grid-template-columns: 38px 1fr; gap: 14px; }
+.pasos li::before { content: counter(p); font: 900 38px/34px var(--titulo); color: var(--lima-texto); }
+.pasos p, .preguntas p { color: var(--gris); }
+.lista { margin: 0; padding-left: 20px; display: grid; gap: 10px; }
+.preguntas { border-top: 2px solid var(--texto); }
+.preguntas div { padding: 18px 0; border-bottom: 1px solid var(--borde); }
+.cuadro { overflow-x: auto; border: 1px solid var(--borde); border-radius: 18px; background: var(--tarjeta); }
+.cuadro table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 15px; line-height: 22px; }
+.cuadro th, .cuadro td { text-align: left; vertical-align: top; padding: 13px 15px; border-bottom: 1px solid var(--borde); }
+.cuadro tr:last-child > * { border-bottom: 0; }
+.cuadro thead th { font: 13px/18px var(--acta); color: var(--gris); }
+.cierre { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 26px; padding: 32px 24px; }
+.cierre p { margin-bottom: 22px; }
+.pie { margin-top: 64px; display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; color: var(--gris); }
+.pie a, .pie span { padding: 8px 0; }
+
+/* Invitación a un grupo (?c=CODIGO) */
+.invitacion { min-height: 100svh; max-width: 440px; margin: 0 auto; padding: max(40px, env(safe-area-inset-top)) 24px max(32px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+.invitacion .arriba { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 10px; }
+.invitacion .logo { width: 76px; height: 76px; }
+.invitacion .etiqueta { margin-top: 14px; font: 500 13px/18px var(--acta); color: var(--gris); }
+.invitacion .grupo { margin: 0; font: 900 64px/1 var(--titulo); text-transform: uppercase; overflow-wrap: anywhere; }
+.invitacion .quienes { color: var(--gris); font-size: 17px; line-height: 1.4; margin: 4px 0 0; }
+.invitacion .abajo { display: flex; flex-direction: column; gap: 12px; margin-top: 28px; }
+.invitacion .tarjeta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 18px; padding: 16px; font-size: 15px; line-height: 1.45; color: var(--gris); }
+.invitacion .tarjeta b, .invitacion .tarjeta a { color: var(--texto); }
+.invitacion .tarjeta a { font-weight: 600; }
+.invitacion .codigo { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; border: 1px dashed var(--borde); }
+.invitacion .codigo span { font: 800 30px/1 var(--titulo); letter-spacing: 3px; color: var(--texto); }
+.invitacion .copiar { background: none; border: 0; color: var(--texto); font: 600 15px var(--letra); text-decoration: underline; cursor: pointer; min-height: 44px; padding: 6px; }
+.invitacion .abajo.oculto, .oculto { display: none; }
+html:not(.con-invitacion) .invitacion { display: none; }
+html.con-invitacion .sitio { display: none; }
